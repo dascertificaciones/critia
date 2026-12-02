@@ -734,12 +734,9 @@ if FRONT.exists():
             html = html.replace(a, f"{a}?v={VERSION}")
         return HTMLResponse(html, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
 
-    # La portada muestra la demo para presentar (diapositivas y modo batalla, sin servidor).
-    # El juego completo sigue en /index.html.
     @app.get("/")
     def index():
-        demo = FRONT / "demo.html"
-        return _html(demo if demo.exists() else FRONT / "index.html")
+        return _html(FRONT / "index.html")
 
     @app.get("/{pagina}.html")
     def pagina(pagina: str):
